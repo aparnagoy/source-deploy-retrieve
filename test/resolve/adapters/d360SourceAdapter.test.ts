@@ -183,6 +183,38 @@ describe('D360SourceAdapter', () => {
   });
 });
 
+describe('D360 semantic and AI retrieval types', () => {
+  const registry = new RegistryAccess();
+
+  const cases: Array<[string, string]> = [
+    ['DataSemanticModel', 'dataSemanticModels'],
+    ['DataSemanticSearch', 'dataSemanticSearches'],
+    ['MlRetriever', 'mlRetrievers'],
+    ['VerifiedQuestion', 'verifiedQuestions'],
+  ];
+  for (const [typeName, directoryName] of cases) {
+    it(`should resolve ${typeName} in a dataspace as its own type`, () => {
+      const dirPath = join('force-app', 'd360', 'dataspace', 'default', directoryName);
+      const tree = new VirtualTreeContainer([{ dirPath, children: files('my_member') }]);
+      expect(
+        ComponentSet.fromSource({ fsPaths: [dirPath], tree, registry })
+          .getSourceComponents()
+          .toArray()
+          .map((c) => `${c.type.name}:${c.fullName}`)
+      ).to.deep.equal([`${typeName}:default.my_member`]);
+    });
+
+    it(`should register ${typeName} with the json suffix and the d360 strategies`, () => {
+      const type = registry.getTypeByName(typeName);
+      expect(type.directoryName).to.equal(directoryName);
+      expect(type.suffix).to.equal('json');
+      expect(type.strategies?.adapter).to.equal('d360');
+      expect(type.strategies?.transformer).to.equal('d360');
+      expect(type.excludeFromManifest).to.not.equal(true);
+    });
+  }
+});
+
 describe('getD360RelativePath', () => {
   it('should keep the path from the d360 folder down', () => {
     expect(getD360RelativePath(join('a', 'd360', 'dataLakeObjects', 'x.json'), 'dataLakeObjects')).to.equal(

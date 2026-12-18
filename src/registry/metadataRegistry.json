@@ -59,6 +59,10 @@
     "dataspaceMembers": "dataspacemember",
     "secondaryIndexes": "secondaryindex",
     "dataModelObjectRelationships": "datamodelobjectrelationship",
+    "dataSemanticModels": "datasemanticmodel",
+    "dataSemanticSearches": "datasemanticsearch",
+    "mlRetrievers": "mlretriever",
+    "verifiedQuestions": "verifiedquestion",
     "dataStreams": "datastream",
     "dataConnections": "dataconnection",
     "dataTransforms": "datatransform",
@@ -5538,6 +5542,54 @@
       "directoryName": "dataModelObjectRelationships",
       "inFolder": false,
       "excludeFromManifest": true,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "datasemanticmodel": {
+      "id": "datasemanticmodel",
+      "name": "DataSemanticModel",
+      "suffix": "json",
+      "directoryName": "dataSemanticModels",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "datasemanticsearch": {
+      "id": "datasemanticsearch",
+      "name": "DataSemanticSearch",
+      "suffix": "json",
+      "directoryName": "dataSemanticSearches",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "mlretriever": {
+      "id": "mlretriever",
+      "name": "MlRetriever",
+      "suffix": "json",
+      "directoryName": "mlRetrievers",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "verifiedquestion": {
+      "id": "verifiedquestion",
+      "name": "VerifiedQuestion",
+      "suffix": "json",
+      "directoryName": "verifiedQuestions",
+      "inFolder": false,
       "strictDirectoryName": true,
       "strategies": {
         "adapter": "d360",
